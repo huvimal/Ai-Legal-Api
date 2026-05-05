@@ -2,8 +2,15 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from groq import Groq
 from dotenv import load_dotenv
+import os
+import uvicorn
 
 load_dotenv()
+
+if __name__ == "__main__":
+    # Lấy biến môi trường PORT từ Railway, nếu chạy local thì mặc định là 8000
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
 app = FastAPI(title="AI Legal Assistant API")
 client = Groq()
 
